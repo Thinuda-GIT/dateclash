@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; form-action 'none'">
+  <title>dateclash: check a date before you book it</title>
+  <meta name="description" content="Check whether an exam, meeting or event falls on someone's religious or cultural holiday, and find the nearest clear date.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23123f4a'/%3E%3Crect x='6' y='8' width='8' height='8' fill='%23fff'/%3E%3Crect x='18' y='8' width='8' height='8' fill='%23fff'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%23fff'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23e8a33d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="name">dateclash</p>
+    <a href="https://github.com/Thinuda-GIT/dateclash">Source code</a>
+  </header>
+
+  <main>
+    <section class="ask">
+      <h1>Is that a bad day for anyone?</h1>
+      <p class="lead">Check an exam, meeting or event against religious and cultural holidays before you book it.</p>
+
+      <form id="form">
+        <div class="row">
+          <label>First day <input type="date" id="date" required></label>
+          <label class="short">How many days <input type="number" id="days" min="1" max="60" value="1" required></label>
+        </div>
+        <details>
+          <summary>Who is coming? <span id="who-count">Everyone</span></summary>
+          <fieldset id="who"><legend>Untick anyone you know is not coming</legend></fieldset>
+        </details>
+      </form>
+
+      <div id="answer" aria-live="polite"></div>
+    </section>
+
+    <section class="wall" aria-label="Calendar">
+      <div class="turn">
+        <button type="button" id="back">Earlier</button>
+        <ul class="key">
+          <li><i class="l3"></i>Avoid</li>
+          <li><i class="l2"></i>Take care</li>
+          <li><i class="l1"></i>Good to know</li>
+        </ul>
+        <button type="button" id="next">Later</button>
+      </div>
+      <div id="months"></div>
+      <p class="quiet">Dates that follow the moon can move by a day. National public holidays are not included. For anything important, ask the people it affects.</p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

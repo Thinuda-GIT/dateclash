@@ -1,0 +1,19 @@
+{
+  "name": "dateclash",
+  "version": "1.0.0",
+  "description": "Check an exam, meeting or event date against religious and cultural holidays before you book it.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/dateclash/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/dateclash.git"
+  },
+  "private": true,
+  "bin": {
+    "dateclash": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
